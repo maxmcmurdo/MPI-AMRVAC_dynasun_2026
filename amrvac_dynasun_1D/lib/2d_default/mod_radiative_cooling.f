@@ -1151,13 +1151,13 @@ module mod_radiative_cooling
          x(ixImin1:ixImax1,ixImin2:ixImax2,1:ndim)
       double precision, intent(out) :: zeta(ixImin1:ixImax1,ixImin2:ixImax2)
       double precision :: zeta0
-      
+
       zeta0 = 5.0d0
 
       zeta(ixImin1:ixImax1,ixImin2:ixImax2) = &
          (zeta0-1.d0)*exp(-(x(ixImin1:ixImax1,ixImin2:ixImax2,&
-         1)-xprobmin1)/5.d0)+1.d0 !> MAX: Open field regions
-      !zeta(ixI^S) = (zeta0-1.d0)*exp(-((xprobmax1-xprobmin1)/dpi * sin(dpi * (x(ixI^S,1)-xprobmin1)/(xprobmax1-xprobmin1)))/5.d0)+1.d0 !> MAX: 1D Loops
+         1)-xprobmin1)/5.d0)+1.d0 
+      
     end subroutine get_zeta
 
     subroutine cooling_get_dt(w,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,&
@@ -2130,7 +2130,7 @@ module mod_radiative_cooling
           rhonew(ixImin1:ixImax1,ixImin2:ixImax2), Rfactor(ixImin1:ixImax1,&
          ixImin2:ixImax2)
       double precision :: plocal, rholocal, invgam, ttofflocal, rholocal_e,&
-          rholocal_i
+          rholocal_i, rhosquared_factor
       double precision :: emin, Lmax, fact, ff = 0.1d0, zeta(ixImin1:ixImax1,&
          ixImin2:ixImax2)
       double precision :: de, emax
@@ -2166,6 +2166,8 @@ module mod_radiative_cooling
          rholocal_e = rholocal*(1+zeta(ix1,ix2)*ff-ff)**(-1.d0)
          !rholocal_i = zeta(ix^D)*rholocal_e
          rholocal_i = rholocal*(ff + (1-ff)/zeta(ix1,ix2))**(-1.d0)
+         rhosquared_factor = (1+ (ff*(1-ff)*(zeta(ix1,&
+            ix2)-1)**2) / (1+ff*zeta(ix1,ix2)-ff)**2)
 
          !if(mod(it,1000)==0.and.mype==0)then 
          !   write(*,*)"zeta(ix^D) = ", zeta(ix^D)
@@ -2201,12 +2203,12 @@ module mod_radiative_cooling
          else
             call findL(Tlocal1,L1,fl)
             call findY(Tlocal1,Y1,fl)
-            Y2 = Y1 + fact * rholocal * (rc_gamma-1.d0) !> MAX TODO: e,i?
+            Y2 = Y1 + fact * rholocal * rhosquared_factor * (rc_gamma-1.d0)
             call findT(Tlocal2,Y2,fl)
             if(Tlocal2<=fl%tcoolmin) then
               de = emax
             else
-              de = (Tlocal1-Tlocal2)*invgam*rholocal !> MAX TODO: e,i?
+              de = (Tlocal1-Tlocal2)*invgam*rholocal
             end if
             if(phys_trac .and. Tlocal1 .lt. ttofflocal) then
               de=de*sqrt((Tlocal1/ttofflocal)**5)
@@ -2218,6 +2220,10 @@ module mod_radiative_cooling
          endif
       enddo
       enddo
+
+      !if(mod(it,4000)==0.and.mype==0)then
+      !     write(*,*)"1"
+      !end if
 
     end subroutine cool_exact
 
@@ -2444,3 +2450,4 @@ module mod_radiative_cooling
     end subroutine finddLdt
 
 end module mod_radiative_cooling
+

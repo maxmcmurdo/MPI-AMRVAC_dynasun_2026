@@ -286,11 +286,11 @@ contains
 
     do ix1 = ixOmin1,ixOmax1
       if (x(ix1,1) < 1 + delta) then 
-        w(ix1,wkminus_) = 1.67d-2*0.4d0*(cos(pi*(x(ix1,1)-1.0d0)/delta)+1.5d0)  
-        !w(ix1,wAminus_) = 1.67d-2*0.4d0*(cos(pi*(x(ix1,1)-1.0d0)/delta)+1.5d0)  
+        w(ix1,wkminus_) = 6.0d-2*0.4d0*(cos(pi*(x(ix1,1)-1.0d0)/delta)+1.5d0)  
+        !w(ix1,wAminus_) = 6.0d-2*0.4d0*(cos(pi*(x(ix1,1)-1.0d0)/delta)+1.5d0)  
       else
-        w(ix1,wkminus_) = 1.67d-2*0.2d0 !> usually zero but now has energy everywhere initially
-        !w(ix1,wAminus_) = 1.67d-2*0.2d0 !> usually zero but now has energy everywhere initially
+        w(ix1,wkminus_) = 6.0d-2*0.2d0 !> usually zero but now has energy everywhere initially
+        !w(ix1,wAminus_) = 6.0d-2*0.2d0 !> usually zero but now has energy everywhere initially
       end if
     end do
     
@@ -365,8 +365,8 @@ contains
       w(ixOmax1^%1ixO^S,mom(1)) = w(ixOmax1+1^%1ixO^S,mom(1)) 
       w(ixOmin1^%1ixO^S,mom(1)) = w(ixOmax1+1^%1ixO^S,mom(1))
 
-      w(ixOmin1^%1ixO^S,wkminus_) = 1.67d-2 !w(ixOmax1+1^%1ixO^S,wkminus_) ! Need wkminus in the ghost cells such that energy is calculated properly
-      w(ixOmax1^%1ixO^S,wkminus_) = 1.67d-2 !w(ixOmax1+1^%1ixO^S,wkminus_)
+      w(ixOmin1^%1ixO^S,wkminus_) = 6.0d-2 !w(ixOmax1+1^%1ixO^S,wkminus_) ! Need wkminus in the ghost cells such that energy is calculated properly
+      w(ixOmax1^%1ixO^S,wkminus_) = 6.0d-2 !w(ixOmax1+1^%1ixO^S,wkminus_)
 
       w(ixOmin1^%1ixO^S,wkplus_) = w(ixOmax1+1^%1ixO^S,wkplus_)  ! wk+ open BBC to allow outflow (equally could set to zero)
       w(ixOmax1^%1ixO^S,wkplus_) = w(ixOmax1+1^%1ixO^S,wkplus_)
@@ -384,9 +384,9 @@ contains
       
       ! Pressure update with constant gravity. Uses HSE to extrapolate back into the ghost cells the correct pressure
       ! - sign might appear wrong way round but gravity is positive so swaps round +-
-      Pin(ixOmax1^%1ixO^S) = pth(2+ixOmax1^%1ixO^S) - 2*h1*usr_grav*(SRadius/x(ixOmax1+1^%1ixO^S,1))**2*w(ixOmax1+1^%1ixO^S,rho_)
+      Pin(ixOmax1^%1ixO^S) = pth(2+ixOmax1^%1ixO^S) - 2*h1*usr_grav*w(ixOmax1+1^%1ixO^S,rho_)
 
-      w(ixOmax1^%1ixO^S,rho_) = w(ixOmax1+2^%1ixO^S,rho_) - 2*h1*usr_grav*(SRadius/x(ixOmax1+1^%1ixO^S,1))**2*w(ixOmax1+1^%1ixO^S,rho_)**2.d0/pth(ixOmax1+1^%1ixO^S)
+      w(ixOmax1^%1ixO^S,rho_) = w(ixOmax1+2^%1ixO^S,rho_) - 2*h1*usr_grav*w(ixOmax1+1^%1ixO^S,rho_)**2.d0/pth(ixOmax1+1^%1ixO^S)
 
       Tmp(ixOmax1^%1ixO^S) = Pin(ixOmax1^%1ixO^S)/(w(ixOmax1^%1ixO^S,rho_))
 
@@ -401,9 +401,9 @@ contains
       h1 = x(ixOmax1,1) - x(ixOmin1,1)
       
       ! Pressure update with constant gravity extends the HSE into the ghost cells again
-      Pin(ixOmin1^%1ixO^S) = pth(ixOmax1+1^%1ixO^S) - 2*h1*usr_grav*(SRadius/x(ixOmax1^%1ixO^S,1))**2*w(ixOmax1^%1ixO^S,rho_)
+      Pin(ixOmin1^%1ixO^S) = pth(ixOmax1+1^%1ixO^S) - 2*h1*usr_grav*w(ixOmax1^%1ixO^S,rho_)
       
-      w(ixOmin1^%1ixO^S,rho_) = w(ixOmax1+1^%1ixO^S,rho_) - 2*h1*usr_grav*(SRadius/x(ixOmax1^%1ixO^S,1))**2*w(ixOmax1^%1ixO^S,rho_)**2.d0/Pin(ixOmax1^%1ixO^S)
+      w(ixOmin1^%1ixO^S,rho_) = w(ixOmax1+1^%1ixO^S,rho_) - 2*h1*usr_grav*w(ixOmax1^%1ixO^S,rho_)**2.d0/Pin(ixOmax1^%1ixO^S)
 
       Tmp(ixOmin1^%1ixO^S) = Pin(ixOmin1^%1ixO^S)/(w(ixOmin1^%1ixO^S,rho_))
 
@@ -477,7 +477,7 @@ contains
 
       Pin(ixOmax1^%1ixO^S) = pth(ixOmin1-1^%1ixO^S) + usr_grav*(SRadius/x(ixOmin1^%1ixO^S,1))**2*(x(ixOmax1^%1ixO^S,1)-x(ixOmin1-1^%1ixO^S,1))*w(ixOmin1^%1ixO^S,rho_)
       
-      w(ixOmax1^%1ixO^S,rho_) = w(ixOmin1-1^%1ixO^S,rho_) + 2.d0*h1*usr_grav*(SRadius/x(ixOmin1-1^%1ixO^S,1))**2*w(ixOmin1^%1ixO^S,rho_)**2.d0/Pin(ixOmin1^%1ixO^S)
+      w(ixOmax1^%1ixO^S,rho_) = w(ixOmin1-1^%1ixO^S,rho_) + 2.d0*h1*usr_grav*(SRadius/x(ixOmin1^%1ixO^S,1))**2*w(ixOmin1^%1ixO^S,rho_)**2.d0/Pin(ixOmin1^%1ixO^S)
 
       Tmp(ixOmax1^%1ixO^S) = Pin(ixOmax1^%1ixO^S)/w(ixOmax1^%1ixO^S,rho_)
       
@@ -586,7 +586,7 @@ contains
     integer, intent(in)           :: ixI^L, ixO^L
     double precision, intent(in)  :: w(ixI^S,1:nw),x(ixI^S,1:ndim)
     double precision, intent(out) :: zeta(ixI^S)
-    double precision :: zeta0 = 5.0d0
+    double precision :: zeta0 = 3.0d0
     
     !zeta(ixI^S) = zeta0*exp(-(x(ixI^S,1)-xprobmin1)/5.d0)
     zeta(ixI^S) = (zeta0-1.d0)*exp(-(x(ixI^S,1)-xprobmin1)/5.d0)+1.d0

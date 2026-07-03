@@ -4471,32 +4471,34 @@ contains
     logical, intent(in)             :: energy,qsourcesplit
     logical, intent(inout)          :: active
     double precision                :: v(ixImin1:ixImax1,ixImin2:ixImax2,&
-       1:ndir), Bmag(ixOmin1:ixOmax1,ixOmin2:ixOmax2), B0(ixImin1:ixImax1,&
+       1:ndir), Bmag(ixImin1:ixImax1,ixImin2:ixImax2), B0(ixImin1:ixImax1,&
        ixImin2:ixImax2,3), Bpo, Bzo, y0, kx
     double precision                :: divv(ixImin1:ixImax1,ixImin2:ixImax2),&
        Lperp(ixImin1:ixImax1,ixImin2:ixImax2),Lperp_AW(ixImin1:ixImax1,&
-       ixImin2:ixImax2),Gamma_minus(ixImin1:ixImax1,ixImin2:ixImax2),&
-       Gamma_plus(ixImin1:ixImax1,ixImin2:ixImax2),R(ixImin1:ixImax1,&
-       ixImin2:ixImax2),radius(ixImin1:ixImax1,ixImin2:ixImax2),&
-       zeta(ixImin1:ixImax1,ixImin2:ixImax2),pth(ixImin1:ixImax1,&
-       ixImin2:ixImax2),B(ixImin1:ixImax1,ixImin2:ixImax2,3)
-    double precision                :: vA1(ixImin1:ixImax1,ixImin2:ixImax2),&
+       ixImin2:ixImax2),Lperp_AWCD004(ixImin1:ixImax1,ixImin2:ixImax2),&
+       Lperp_AWCD007(ixImin1:ixImax1,ixImin2:ixImax2),&
+       Gamma_minus(ixImin1:ixImax1,ixImin2:ixImax2),Gamma_plus(ixImin1:ixImax1,&
+       ixImin2:ixImax2),R(ixImin1:ixImax1,ixImin2:ixImax2),&
+       radius(ixImin1:ixImax1,ixImin2:ixImax2),zeta(ixImin1:ixImax1,&
+       ixImin2:ixImax2),pth(ixImin1:ixImax1,ixImin2:ixImax2),B(ixImin1:ixImax1,&
+       ixImin2:ixImax2,3)
+    double precision                :: vA(ixImin1:ixImax1,ixImin2:ixImax2),&
        vA2(ixImin1:ixImax1,ixImin2:ixImax2),vA3(ixImin1:ixImax1,&
-       ixImin2:ixImax2),gradvA1(ixImin1:ixImax1,ixImin2:ixImax2),&
+       ixImin2:ixImax2),gradvA(ixImin1:ixImax1,ixImin2:ixImax2),&
        gradvA2(ixImin1:ixImax1,ixImin2:ixImax2),gradvA3(ixImin1:ixImax1,&
        ixImin2:ixImax2),refvA(ixImin1:ixImax1,ixImin2:ixImax2),&
-       lnvA1(ixImin1:ixImax1,ixImin2:ixImax2),lnvA2(ixImin1:ixImax1,&
+       lnvA(ixImin1:ixImax1,ixImin2:ixImax2),lnvA2(ixImin1:ixImax1,&
        ixImin2:ixImax2),lnvA3(ixImin1:ixImax1,ixImin2:ixImax2),&
-        gradlnvA1(ixImin1:ixImax1,ixImin2:ixImax2) , gradlnvA2(ixImin1:ixImax1,&
+        gradlnvA(ixImin1:ixImax1,ixImin2:ixImax2) , gradlnvA2(ixImin1:ixImax1,&
        ixImin2:ixImax2) , gradlnvA3(ixImin1:ixImax1,ixImin2:ixImax2) 
-    double precision                :: vk1(ixImin1:ixImax1,ixImin2:ixImax2),&
+    double precision                :: vk(ixImin1:ixImax1,ixImin2:ixImax2),&
        vk2(ixImin1:ixImax1,ixImin2:ixImax2),vk3(ixImin1:ixImax1,&
-       ixImin2:ixImax2),gradvk1(ixImin1:ixImax1,ixImin2:ixImax2),&
+       ixImin2:ixImax2),gradvk(ixImin1:ixImax1,ixImin2:ixImax2),&
        gradvk2(ixImin1:ixImax1,ixImin2:ixImax2),gradvk3(ixImin1:ixImax1,&
        ixImin2:ixImax2),refvk(ixImin1:ixImax1,ixImin2:ixImax2),&
-       lnvk1(ixImin1:ixImax1,ixImin2:ixImax2),lnvk2(ixImin1:ixImax1,&
+       lnvk(ixImin1:ixImax1,ixImin2:ixImax2),lnvk2(ixImin1:ixImax1,&
        ixImin2:ixImax2),lnvk3(ixImin1:ixImax1,ixImin2:ixImax2),&
-        gradlnvk1(ixImin1:ixImax1,ixImin2:ixImax2) , gradlnvk2(ixImin1:ixImax1,&
+        gradlnvk(ixImin1:ixImax1,ixImin2:ixImax2) , gradlnvk2(ixImin1:ixImax1,&
        ixImin2:ixImax2) , gradlnvk3(ixImin1:ixImax1,ixImin2:ixImax2) 
     integer                         :: ix1, ix2, ix3
 
@@ -4504,487 +4506,144 @@ contains
     !  write(*,*) 'qt = ', qt
     !end if
 
-    Bpo=Busr/unit_magneticfield
-    Bzo=Busr/unit_magneticfield
-    y0 = -0.4d0 !=4Mm as in Zhang+2019
-    kx=dpi/(xprobmax1-xprobmin1)
-
-    !B0(ixI^S,1)=Bpo*dcos(kx*x(ixI^S,1))*dexp(-kx*(x(ixI^S,2)-y0)) - Bpo*dcos(3*kx*x(ixI^S,1))*dexp(-3*kx*(x(ixI^S,2)-y0))
-    !B0(ixI^S,2)=-Bpo*dsin(kx*x(ixI^S,1))*dexp(-kx*(x(ixI^S,2)-y0)) + Bpo*dsin(3*kx*x(ixI^S,1))*dexp(-3*kx*(x(ixI^S,2)-y0))
-    !B0(ixI^S,3)=Bzo
-
+    !> Used in paper 1
+    !if(B0field) then
+    !  B(ixI^S,1:ndir)=w(ixI^S,mag(1:ndir))+block%B0(ixI^S,1:ndir,ndim) !> Magnetic field pertubations change the radius of flux tube
+    !else
+    !  B(ixI^S,1:ndir)=w(ixI^S,mag(1:ndir)) 
+    !end if
+    
+    !> Used later for testing using correct mag field
     if(B0field) then
       B(ixImin1:ixImax1,ixImin2:ixImax2,1:ndir)=w(ixImin1:ixImax1,&
          ixImin2:ixImax2,mag(1:ndir))+block%B0(ixImin1:ixImax1,ixImin2:ixImax2,&
-         1:ndir,ndim) !> Magnetic field pertubations change the radius of flux tube
+         1:ndir,0) !> Magnetic field pertubations change the radius of flux tube
     else
       B(ixImin1:ixImax1,ixImin2:ixImax2,1:ndir)=w(ixImin1:ixImax1,&
          ixImin2:ixImax2,mag(1:ndir)) 
     end if
-    
-    !radius(ixO^S) = 1.d8/unit_length * ((Busr/unit_magneticfield)/(B(ixO^S,1)))**0.5d0 !Radius = R_0*(B0/B)^0.5 TVD 2025 paper uses R_0 = 1Mm (1e8 cm) > Used for 1D simulations 
 
-    Bmag(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       1)**2.d0 + B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,2)**2 + B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,3)**2)**0.5d0
-
-    !> Below works fine for 1-3D.
     radius(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = 1.d8/unit_length * &
-       ((Busr/unit_magneticfield)/Bmag(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2))**0.5d0 
-    
+       ((Busr/unit_magneticfield)/(B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+       1)))**0.5d0 !Radius = R_0*(B0/B)0.5,R_0*(B0/B)0.5 TVD 2025 paper uses R_0 = 1Mm (1e8 cm) > Used for 1D simulations 
+
     if(qsourcesplit .eqv. .false.) then
       active = .true.
-    endif
+      call uawsom_get_v(wCT,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,ixImin2,&
+         ixImax1,ixImax2,v)
 
-    call uawsom_get_v(wCT,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,ixImin2,&
-       ixImax1,ixImax2,v)
-    !call uawsom_get_pthermal_origin(w,x,ixI^L,ixO^L,pth)
-    !pth(ixO^S) = pth(ixO^S)/w(ixO^S,rho_)
+      !> Used as temp was used in LPerpAW
+      !call uawsom_get_pthermal_origin(w,x,ixI^L,ixO^L,pth)
+      !pth(ixO^S) = pth(ixO^S)/w(ixO^S,rho_)
 
-    if(slab_uniform) then
-      if(nghostcells .gt. 2) then
-        call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-           ixOmax1,ixOmax2,divv,sixthorder=.true.)
+      if(slab_uniform) then
+        if(nghostcells .gt. 2) then
+          call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
+             ixOmax1,ixOmax2,divv,sixthorder=.true.)
+        else
+          call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
+             ixOmax1,ixOmax2,divv,fourthorder=.true.)
+        end if
       else
-        call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-           ixOmax1,ixOmax2,divv,fourthorder=.true.)
+      call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,ixOmax1,&
+         ixOmax2,divv)
       end if
-    else
-     call divvector(v,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,ixOmax1,&
-        ixOmax2,divv)
+
+      call get_zeta(w,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,ixImin2,&
+         ixImax1,ixImax2,zeta)
+      
+      Lperp(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2) + 1.d0 - ff)**(3.d0/2.d0)/(1.d0 - &
+         ff**(5.d0/2.d0))/(zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2) - 1.d0)*3.1622776*(ff*dpi)**&
+         0.5d0*radius(ixOmin1:ixOmax1,ixOmin2:ixOmax2) !/min(pth(ixOmin1:ixOmax1,ixOmin2:ixOmax2),1.d0) 
+
+
+      ! Max: This is the last term in Eqn. 78 TVD 2024 contribution due to AWs is zero since mu*rho*alpha**2-1 = 0
+      w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,e_) = w(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2,e_)-qdt*(zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)-1.d0)/(zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)+1.d0)*(zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)+1.d0)*(wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkplus_) + wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkminus_))/4.d0*divv(ixOmin1:ixOmax1,ixOmin2:ixOmax2) 
+
+      call uawsom_get_pthermal(w,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,&
+         ixImin2,ixImax1,ixImax2,pth)
+      Tmp(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = pth(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)/w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,rho_)
+
+      !Lperp_AW(ixO^S) = (1/1.d8) * 1.5d5 * 1.0d2 * (Tmp(ixO^S) / B(ixO^S,1))**0.5d0 !> Fine in 1D VDH14 implementation
+      
+      Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (1.0d10/6.961d10) * (1.0d0 / &
+         B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,1))**0.5d0 
+
+      !Lperp_AWCD004(ixO^S) = 0.04d0*(20.0d0/B(ixO^S,1))**0.5d0 !> Cooper Downs Lperp_AW (they performed parameter study varying 0.01 - 0.07 to control AW damping)
+      !Lperp_AWCD007(ixO^S) = 0.07d0*(20.0d0/B(ixO^S,1))**0.5d0 !> Cooper Downs Lperp_AW (they performed parameter study varying 0.01 - 0.07 to control AW damping)
+
+      Gamma_plus(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (2.0d0 / &
+         Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2)) * (wCT(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2, wAminus_)/wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         rho_))**0.5d0 !> With wCT array rather than w
+      Gamma_minus(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (2.0d0 / &
+         Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2)) * (wCT(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2, wAplus_)/wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         rho_))**0.5d0
+
+      !> AW evolution no reflection (1,2,3D)
+      !w(ixO^S,wAminus_) = w(ixO^S,wAminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wAminus_)/2.0d0 + wCT(ixO^S,wAminus_)*Gamma_minus(ixO^S))
+      !w(ixO^S,wAplus_)  = w(ixO^S,wAplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wAplus_)/2.0d0 + wCT(ixO^S,wAplus_)*Gamma_plus(ixO^S))
+
+      !> output Alfven wave speed B/sqrt(rho) 1D
+      vA(ixImin1:ixImax1,ixImin2:ixImax2) = B(ixImin1:ixImax1,ixImin2:ixImax2,&
+         1)/dsqrt(w(ixImin1:ixImax1,ixImin2:ixImax2,rho_))
+      lnvA(ixImin1:ixImax1,ixImin2:ixImax2) = log(vA(ixImin1:ixImax1,&
+         ixImin2:ixImax2))
+      
+      call gradient(lnvA,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
+         ixOmax1,ixOmax2,1,gradlnvA)
+
+      do ix1 = ixOmin1,ixOmax1 
+      !  refvA(ix1) = min(vA(ix1)*gradlnvA(ix1), max(Gamma_plus(ix1),Gamma_minus(ix1)))    !> Inspiration from VDH 2014, not used in 1D McMurdo+2025
+        refvA(ix1) = 0.5d0*vA(ix1)*gradlnvA(ix1) !> Note vA*grad(ln(vA)) = gradvA in 1D used in McMurdo+2025
+      end do
+    
+      !> Single reflection ie waves cannot be re-reflected as per VDH2014 with moving frame taken into account (large upflows increase reflection) 1D open field region simulations
+      do ix1 = ixOmin1, ixOmax1 
+        w(ix1,ixOmin2:ixOmax2,wAminus_) = w(ix1,ixOmin2:ixOmax2,&
+           wAminus_) - qdt*(divv(ix1,ixOmin2:ixOmax2)*wCT(ix1,ixOmin2:ixOmax2,&
+           wAminus_)/2.0d0 + wCT(ix1,ixOmin2:ixOmax2,wAminus_)*Gamma_minus(ix1,&
+           ixOmin2:ixOmax2) + ((wCT(ix1,ixOmin2:ixOmax2,mom(1)) + vA(ix1,&
+           ixOmin2:ixOmax2))/vA(ix1,ixOmin2:ixOmax2))*refvA(ix1,&
+           ixOmin2:ixOmax2)*wCT(ix1,ixOmin2:ixOmax2,wAminus_))
+        w(ix1,ixOmin2:ixOmax2,wAplus_)  = w(ix1,ixOmin2:ixOmax2,&
+           wAplus_)  - qdt*(divv(ix1,ixOmin2:ixOmax2)*wCT(ix1,ixOmin2:ixOmax2,&
+           wAplus_)/2.0d0 + wCT(ix1,ixOmin2:ixOmax2,wAplus_)*Gamma_plus(ix1,&
+           ixOmin2:ixOmax2) - ((wCT(ix1,ixOmin2:ixOmax2,mom(1)) + vA(ix1,&
+           ixOmin2:ixOmax2))/vA(ix1,ixOmin2:ixOmax2))*refvA(ix1,&
+           ixOmin2:ixOmax2)*wCT(ix1,ixOmin2:ixOmax2,wAminus_))
+      end do
+
+      w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkplus_)  = w(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2,wkplus_)  - qdt*(divv(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkplus_)/2.d0  + wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkplus_)**(3.d0/2.d0)/(wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         rho_)*(1+ff*zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)-ff)**(-1.d0))**0.5d0/Lperp(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)) !+ refvk(ixOmin1:ixOmax1,ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkminus_) - refvk(ixOmin1:ixOmax1,ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkplus_))
+      w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkminus_) = w(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2,wkminus_) - qdt*(divv(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkminus_)/2.d0 + wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         wkminus_)**(3.d0/2.d0)/(wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
+         rho_)*(1+ff*zeta(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)-ff)**(-1.d0))**0.5d0/Lperp(ixOmin1:ixOmax1,&
+         ixOmin2:ixOmax2)) !- refvk(ixOmin1:ixOmax1,ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkminus_) + refvk(ixOmin1:ixOmax1,ixOmin2:ixOmax2)*wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,wkminus_))
+
+      !>* w(ixO^S,wkplus_)  = w(ixO^S,wkplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wkplus_)/2.d0  + wCT(ixO^S,wkplus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S))
+      !>* w(ixO^S,wkminus_) = w(ixO^S,wkminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wkminus_)/2.d0 + wCT(ixO^S,wkminus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S))
     end if
-
-    call get_zeta(w,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,ixImin2,ixImax1,&
-       ixImax2,zeta)
-    
-    Lperp(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (zeta(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2) + 1.d0 - ff)**(3.d0/2.d0)/(1.d0 - &
-       ff**(5.d0/2.d0))/(zeta(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2) - 1.d0)*3.1622776*(ff*dpi)**&
-       0.5d0*radius(ixOmin1:ixOmax1,ixOmin2:ixOmax2) !/min(pth(ixOmin1:ixOmax1,ixOmin2:ixOmax2),1.d0) 
-
-
-    ! Max: This is the last term in Eqn. 78 TVD 2024 contribution due to AWs is zero since mu*rho*alpha**2-1 = 0
-    w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,e_) = w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       e_)-qdt*(zeta(ixOmin1:ixOmax1,ixOmin2:ixOmax2)-&
-       1.d0)/(zeta(ixOmin1:ixOmax1,ixOmin2:ixOmax2)+&
-       1.d0)*(zeta(ixOmin1:ixOmax1,ixOmin2:ixOmax2)+1.d0)*(wCT(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,wkplus_) + wCT(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       wkminus_))/4.d0*divv(ixOmin1:ixOmax1,ixOmin2:ixOmax2) 
-
-    !w(ixO^S,wkplus_)  = w(ixO^S,wkplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wkplus_)/2.d0  + wCT(ixO^S,wkplus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S))
-    !w(ixO^S,wkminus_) = w(ixO^S,wkminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wkminus_)/2.d0 + wCT(ixO^S,wkminus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S))
-
-    call uawsom_get_pthermal(w,x,ixImin1,ixImin2,ixImax1,ixImax2,ixImin1,&
-       ixImin2,ixImax1,ixImax2,pth)
-    Tmp(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = pth(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2)/w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,rho_)
-
-    !Lperp_AW(ixO^S) = (1/1.d8) * 1.5d5 * 1.0d2 * (Tmp(ixO^S) / B(ixO^S,1))**0.5d0 !> Fine in 1D VDH14 implementation
-
-    !> (1/unit_length) is required as 1.5d7 is in cm and 10^2 is taken from sqrt(B tesla) to sqrt(B Gauss) TVD+2014. Linear conversion to Gauss so no extras needed still dimensionless
-    Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (1/unit_length*10**2) * 1.5d5 &
-       * 1.0d2 * (Tmp(ixOmin1:ixOmax1,ixOmin2:ixOmax2) / ((B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,1)**2.d0 + B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       2)**2 + B(ixOmin1:ixOmax1,ixOmin2:ixOmax2,3)**2)**0.5d0))**0.5d0
-
-    !Lperp_AW(ixO^S) = 0.01d0*(20.0d0/B(ixO^S,1))**0.5d0 !> Cooper Downs Lperp_AW (they performed parameter study varying 0.01 - 0.07 to control AW damping)
-
-    Gamma_plus(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (2.0d0 / &
-       Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2)) * (w(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2, wAminus_)/w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       rho_))**0.5d0
-    Gamma_minus(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = (2.0d0 / &
-       Lperp_AW(ixOmin1:ixOmax1,ixOmin2:ixOmax2)) * (w(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2, wAplus_)/w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       rho_))**0.5d0
-
-    !> AW evolution no reflection (1,2,3D)
-    !w(ixO^S,wAminus_) = w(ixO^S,wAminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wAminus_)/2.0d0 + wCT(ixO^S,wAminus_)*Gamma_minus(ixO^S))
-    !w(ixO^S,wAplus_)  = w(ixO^S,wAplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wAplus_)/2.0d0 + wCT(ixO^S,wAplus_)*Gamma_plus(ixO^S))
-
-    !> Reflection 1D working
-    !do ix1 = ixImin1,ixImin1+1 !> Max TODO: How should magnetic field be set in ghost cells?
-    !  B(ix1,1) = B(ixOmin1,1)  !> This allows for non-spurious gradients from B = 0 in ghost cells 
-    !end do
-    !do ix1 = ixImax1-1,ixImax1  
-    !  B(ix1,1) = B(ixOmax1,1)
-    !end do
-    ! output Alfven wave speed B/sqrt(rho) 1D
-    ! vA(ixI^S) = B(ixI^S,1)/dsqrt(w(ixI^S,rho_))
-    !lnvA(ixI^S) = log(vA(ixI^S))
-    !call gradient(lnvA,ixI^L,ixO^L,ndim,gradlnvA)
-
-    !do ix1 = ixOmin1,ixOmax1
-    !  refvA(ix1) = min(vA(ix1)*gradlnvA(ix1), max(Gamma_plus(ix1),Gamma_minus(ix1)))    !> Inspiration from VDH 2014, not used in 1D McMurdo+2025
-    !  refvA(ix1) = vA(ix1)*gradlnvA(ix1)*0.5d0                                          !> Note vA*grad(ln(vA)) = gradvA in 1D used in McMurdo+2025
-    !end do
-  
-    !> Single reflection ie waves cannot be re-reflected as per VDH2014 with moving frame taken into account (large upflows increase reflection) 1D open field region simulations
-    !do ix1 = ixOmin1, ixOmax1 
-    !  w(ix1^%1ixO^S,wAminus_) = w(ix1^%1ixO^S,wAminus_) - qdt*(divv(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAminus_)/2.0d0 + wCT(ix1^%1ixO^S,wAminus_)*Gamma_minus(ix1^%1ixO^S) + ((w(ix1^%1ixO^S,mom(1)) + vA(ix1^%1ixO^S))/vA(ix1^%1ixO^S))*refvA(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAminus_))
-    !  w(ix1^%1ixO^S,wAplus_)  = w(ix1^%1ixO^S,wAplus_)  - qdt*(divv(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAplus_)/2.0d0 + wCT(ix1^%1ixO^S,wAplus_)*Gamma_plus(ix1^%1ixO^S) - ((w(ix1^%1ixO^S,mom(1)) + vA(ix1^%1ixO^S))/vA(ix1^%1ixO^S))*refvA(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAminus_))
-    !end do
-
-    !> MAX TODO: Reflection for 1D loops
-    !do ix1 = ixOmin1, ixOmax1 
-    !  w(ix1^%1ixO^S,wAminus_) = w(ix1^%1ixO^S,wAminus_) - qdt*(divv(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAminus_)/2.0d0 + wCT(ix1^%1ixO^S,wAminus_)*Gamma_minus(ix1^%1ixO^S) + take_off_wAminus - add_on_wAplus)
-    !  w(ix1^%1ixO^S,wAplus_)  = w(ix1^%1ixO^S,wAplus_)  - qdt*(divv(ix1^%1ixO^S)*wCT(ix1^%1ixO^S,wAplus_)/2.0d0 + wCT(ix1^%1ixO^S,wAplus_)*Gamma_plus(ix1^%1ixO^S)    + take_off_wAplus  - add_on_wAminus)
-    !end do
-
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> MAX: Been having issues with B in ghost cells not being set 
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
-    !> In 1D just set it to zero gradient as not interested in refleciton at boundaries
-    !do ix1 = ixImin1,ixImin1+1 
-    !  B(ix1,1) = B(ixOmin1,1) 
-    !end do
-    !do ix1 = ixImax1-1,ixImax1  
-    !  B(ix1,1) = B(ixOmax1,1)
-    !end do   
-
-    !> 2D equivalent 
-    !> Warning: This will turn off reflection at grid boundaries need to extrapolate. 
-    !>          This shows up in kink reflection clearly. Should probably set this in the mod_usr.t file
-    !do ix1 = ixImin1,ixImin1+1 
-    !  B(ix1^%1ixO^S,1) = B(ixOmin1^%1ixO^S,1)
-    !end do
-    !do ix1 = ixImax1-1,ixImax1  
-    !  B(ix1^%1ixO^S,1) = B(ixOmax1^%1ixO^S,1)
-    !end do 
-    !do ix2 = ixImin2,ixImin2+1 
-    !  B(ix2^%2ixO^S,2) = B(ixOmin2^%2ixO^S,2)
-    !end do
-    !do ix2 = ixImax2-1,ixImax2  
-    !  B(ix2^%2ixO^S,2) = B(ixOmax2^%1ixO^S,2)
-    !end do 
-
-    do ix1 = ixImin1,ixImin1+1
-      if(B0field) then
-        B(ix1,ixOmin2:ixOmax2,1)=w(ix1,ixOmin2:ixOmax2,&
-           mag(1))+Bpo*dcos(kx*x(ix1,ixOmin2:ixOmax2,1))*dexp(-kx*(x(ix1,&
-           ixOmin2:ixOmax2,2)-y0)) - Bpo*dcos(3*kx*x(ix1,ixOmin2:ixOmax2,&
-           1))*dexp(-3*kx*(x(ix1,ixOmin2:ixOmax2,2)-y0))
-        B(ix1,ixOmin2:ixOmax2,2)=-Bpo*dsin(kx*x(ix1,ixOmin2:ixOmax2,&
-           1))*dexp(-kx*(x(ix1,ixOmin2:ixOmax2,2)-y0)) + Bpo*dsin(3*kx*x(ix1,&
-           ixOmin2:ixOmax2,1))*dexp(-3*kx*(x(ix1,ixOmin2:ixOmax2,2)-y0))
-        B(ix1,ixOmin2:ixOmax2,3)=Bzo
-      else
-        B(ix1,ixOmin2:ixOmax2,1)=w(ix1,ixOmin2:ixOmax2,mag(1)) 
-        B(ix1,ixOmin2:ixOmax2,2)=w(ix1,ixOmin2:ixOmax2,mag(2)) 
-        B(ix1,ixOmin2:ixOmax2,3)=w(ix1,ixOmin2:ixOmax2,mag(3)) 
-      end if
-    end do
-
-    do ix1 = ixImax1-1,ixImax1 
-      if(B0field) then
-        B(ix1,ixOmin2:ixOmax2,1)=w(ix1,ixOmin2:ixOmax2,&
-           mag(1))+Bpo*dcos(kx*x(ix1,ixOmin2:ixOmax2,1))*dexp(-kx*(x(ix1,&
-           ixOmin2:ixOmax2,2)-y0)) - Bpo*dcos(3*kx*x(ix1,ixOmin2:ixOmax2,&
-           1))*dexp(-3*kx*(x(ix1,ixOmin2:ixOmax2,2)-y0))
-        B(ix1,ixOmin2:ixOmax2,2)=-Bpo*dsin(kx*x(ix1,ixOmin2:ixOmax2,&
-           1))*dexp(-kx*(x(ix1,ixOmin2:ixOmax2,2)-y0)) + Bpo*dsin(3*kx*x(ix1,&
-           ixOmin2:ixOmax2,1))*dexp(-3*kx*(x(ix1,ixOmin2:ixOmax2,2)-y0))
-        B(ix1,ixOmin2:ixOmax2,3)=Bzo
-      else
-        B(ix1,ixOmin2:ixOmax2,1)=w(ix1,ixOmin2:ixOmax2,mag(1)) 
-        B(ix1,ixOmin2:ixOmax2,2)=w(ix1,ixOmin2:ixOmax2,mag(2)) 
-        B(ix1,ixOmin2:ixOmax2,3)=w(ix1,ixOmin2:ixOmax2,mag(3)) 
-      end if
-    end do
-
-    do ix2 = ixImin2,ixImin2+1 
-      if(B0field) then
-        B(ixOmin1:ixOmax1,ix2,1) = w(ixOmin1:ixOmax1,ix2,&
-           mag(1))+Bpo*dcos(kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-kx*(x(ixOmin1:ixOmax1,ix2,&
-           2)-y0)) - Bpo*dcos(3*kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-3*kx*(x(ixOmin1:ixOmax1,ix2,2)-y0))
-        B(ixOmin1:ixOmax1,ix2,2) = -Bpo*dsin(kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-kx*(x(ixOmin1:ixOmax1,ix2,&
-           2)-y0)) + Bpo*dsin(3*kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-3*kx*(x(ixOmin1:ixOmax1,ix2,2)-y0))
-        B(ixOmin1:ixOmax1,ix2,3) = Bzo
-      else
-        B(ixOmin1:ixOmax1,ix2,1)=w(ixOmin1:ixOmax1,ix2,mag(1)) 
-        B(ixOmin1:ixOmax1,ix2,2)=w(ixOmin1:ixOmax1,ix2,mag(2)) 
-        B(ixOmin1:ixOmax1,ix2,3)=w(ixOmin1:ixOmax1,ix2,mag(3)) 
-      end if
-    end do
-    
-    do ix2 = ixImax2-1,ixImax2 
-      if(B0field) then 
-        B(ixOmin1:ixOmax1,ix2,1) = w(ixOmin1:ixOmax1,ix2,&
-           mag(1))+Bpo*dcos(kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-kx*(x(ixOmin1:ixOmax1,ix2,&
-           2)-y0)) - Bpo*dcos(3*kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-3*kx*(x(ixOmin1:ixOmax1,ix2,2)-y0))
-        B(ixOmin1:ixOmax1,ix2,2) = -Bpo*dsin(kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-kx*(x(ixOmin1:ixOmax1,ix2,&
-           2)-y0)) + Bpo*dsin(3*kx*x(ixOmin1:ixOmax1,ix2,&
-           1))*dexp(-3*kx*(x(ixOmin1:ixOmax1,ix2,2)-y0))
-        B(ixOmin1:ixOmax1,ix2,3) = Bzo
-      else
-        B(ixOmin1:ixOmax1,ix2,1)=w(ixOmin1:ixOmax1,ix2,mag(1)) 
-        B(ixOmin1:ixOmax1,ix2,2)=w(ixOmin1:ixOmax1,ix2,mag(2)) 
-        B(ixOmin1:ixOmax1,ix2,3)=w(ixOmin1:ixOmax1,ix2,mag(3)) 
-      end if
-    end do 
-
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> MAX: Adding reflection for 2D AWs
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
-    !> 2.5D simulations have constant magnetic field in idim=3 so doesnt affect reflection since gradient = 0
-
-    !> When dim_problem > 1D there are some additional requirements e.g., considering components of velocity flow not purely directed along mag field
-    vA1(ixImin1:ixImax1,ixImin2:ixImax2) = abs(B(ixImin1:ixImax1,&
-       ixImin2:ixImax2,1))/dsqrt(w(ixImin1:ixImax1,ixImin2:ixImax2,rho_)) !> vA is dependent on B0+b, abs ensures non-negative argument of log
-    vA2(ixImin1:ixImax1,ixImin2:ixImax2) = abs(B(ixImin1:ixImax1,&
-       ixImin2:ixImax2,2))/dsqrt(w(ixImin1:ixImax1,ixImin2:ixImax2,rho_)) !> +/- vA is taken care of in flux of wave energies
-
-    lnvA1(ixImin1:ixImax1,ixImin2:ixImax2) = log(vA1(ixImin1:ixImax1,&
-       ixImin2:ixImax2))
-    lnvA2(ixImin1:ixImax1,ixImin2:ixImax2) = log(vA2(ixImin1:ixImax1,&
-       ixImin2:ixImax2))
-
-    !> AWSoM Ref includes term: (\vec{vA} dot grad)lnvA = vAx d/dx ln(vA) + vAy d/dy ln(vA) + vAz d/dz ln(vA) in cartesian. Gradient subroutine ensures coordinate independence 
-    call gradient(lnvA1,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-       ixOmax1,ixOmax2,1,gradlnvA1)
-    call gradient(lnvA2,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-       ixOmax1,ixOmax2,2,gradlnvA2)
-
-    !> Reflection rate ((u+vA).dot.grad)log(vA) needs the flow along the field ie u_\parallel*b/\hat{b} component wise since transverse flow doesnt contribute
-    !> In 1D flow could only be along the magnetic field and hence u = u_|| (to mag)
-
-    refvA(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = 0.5d0*dsqrt(((((B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,1)/Bmag(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2))*w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       mom(1)))+vA1(ixOmin1:ixOmax1,ixOmin2:ixOmax2))*gradlnvA1(&
-       ixOmin1:ixOmax1,ixOmin2:ixOmax2))**2.d0+((((B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,2)/Bmag(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2))*w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       mom(2)))+vA2(ixOmin1:ixOmax1,ixOmin2:ixOmax2))*gradlnvA2(&
-       ixOmin1:ixOmax1,ixOmin2:ixOmax2))**2.d0)*(1+tanh((x(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,2)-0.5d0)/0.1d0))
-
-    !> Filter to check NanNs
-    do ix1=ixOmin1,ixOmax1  
-      do ix2=ixOmin2,ixOmax2
-        if((ieee_is_nan(refvA(ix1,ix2))))then
-          refvA(ix1,ix2) = 0.d0
-          !write(*,*)"refvA = NaN at it = ", it
-          !write(*,*)"x =                 ", x(ix1,ix2,1)
-          !write(*,*)"x =                 ", x(ix1,ix2,2)
-        end if
-      end do
-    end do
-
-    !> Filter to check reflection for large values
-    do ix1=ixOmin1,ixOmax1  
-      do ix2=ixOmin2,ixOmax2
-        if (refvA(ix1,ix2) > 1.d5)then
-          !refvA(ix1,ix2)=0.d0
-          write(*,*)"refvA > 1d5 at it = ", it
-          write(*,*)"refvA =             ", refvA(ix1,ix2)
-          write(*,*)"vA1 =               ", vA1(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"vA2 =               ", vA2(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"lnvA1 =             ", lnvA1(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"lnvA2 =             ", lnvA2(ix1-1:ix1:1,ix2-1:ix2+1)
-          !write(*,*)"x =                 ", x(ix1,ix2,1)
-          !write(*,*)"x =                 ", x(ix1,ix2,2)
-        end if
-      end do
-    end do
-
-    !do ix1 = ixOmin1,ixOmax1
-    !  refvA(ix1^%1ixO^S) = dot_product(B(ix1^%1ixO^S,1)/Bmag(ix1^%1ixO^S),w(ix1^%1ixO^S,mom(1))) !> Check that dot_product actually works
-    !end do
-
-    !if(mod(it,200)==0)then
-    !  write(*,*)"-------------------------------------------------------------------------"
-    !  write(*,*)"gradlnvA2(ixO^S) = ", gradlnvA2(ixOmin1:ixOmin1+1,ixOmin2:ixOmin2+1)
-    !end if
-                            
-    !> Here reflection from one side is as important as the other like TODO for 1D loops
-    do ix1=ixOmin1,ixOmax1
-      do ix2=ixOmin2,ixOmax2
-        w(ix1,ix2,wAminus_) = w(ix1,ix2,wAminus_) - qdt*(divv(ix1,ix2)*wCT(ix1,&
-           ix2,wAminus_)/2.0d0 + wCT(ix1,ix2,wAminus_)*Gamma_minus(ix1,&
-           ix2) + refvA(ix1,ix2)*wCT(ix1,ix2,wAminus_) - refvA(ix1,&
-           ix2)*wCT(ix1,ix2,wAplus_))
-        w(ix1,ix2,wAplus_)  = w(ix1,ix2,wAplus_)  - qdt*(divv(ix1,ix2)*wCT(ix1,&
-           ix2,wAplus_)/2.0d0  + wCT(ix1,ix2,wAplus_)*Gamma_plus(ix1,&
-           ix2)   - refvA(ix1,ix2)*wCT(ix1,ix2,wAminus_) + refvA(ix1,&
-           ix2)*wCT(ix1,ix2,wAminus_))
-      end do
-    end do
-
-    !> AW evolution no reflection (1,2,3D)
-    !w(ixO^S,wAminus_) = w(ixO^S,wAminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wAminus_)/2.0d0 + wCT(ixO^S,wAminus_)*Gamma_minus(ixO^S) + refvA(ixO^S)*wCT(ixO^S,wAminus_) - refvA(ixO^S)*wCT(ixO^S,wAplus_))
-    !w(ixO^S,wAplus_)  = w(ixO^S,wAplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wAplus_)/2.0d0 + wCT(ixO^S,wAplus_)*Gamma_plus(ixO^S)    - refvA(ixO^S)*wCT(ixO^S,wAminus_) + refvA(ixO^S)*wCT(ixO^S,wAminus_))
-
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> MAX: Adding reflection for 3D AWs
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> When dim_problem > 1D there are some additional requirements e.g., considering components of velocity flow not purely directed along mag field
-
-    !vA1(ixO^S) = abs(B(ixO^S,1))/dsqrt(w(ixO^S,rho_)) !> vA is dependent on B0+b, abs ensures non-negative argument of log
-    !vA2(ixO^S) = abs(B(ixO^S,2))/dsqrt(w(ixO^S,rho_)) !> +/- vA is taken care of in flux of wave energies
-    !vA3(ixO^S) = abs(B(ixO^S,3))/dsqrt(w(ixO^S,rho_))
-
-    !lnvA1(ixO^S) = log(vA1(ixO^S))
-    !lnvA2(ixO^S) = log(vA2(ixO^S))
-    !lnvA3(ixO^S) = log(vA3(ixO^S))
-
-    !> AWSoM Ref includes term: (\vec{vA} dot grad)lnvA = vAx d/dx ln(vA) + vAy d/dy ln(vA) + vAz d/dz ln(vA) in cartesian. Gradient subroutine ensures coordinate independence 
-    !call gradient(lnvA1,ixI^L,ixO^L,1,gradlnvA1)
-    !call gradient(lnvA2,ixI^L,ixO^L,2,gradlnvA2)
-    !call gradient(lnvA3,ixI^L,ixO^L,3,gradlnvA3)
-
-    !> Reflection rate ((u+vA).dot.grad)log(vA) needs the flow along the field ie u_\parallel*b/\hat{b} component wise since transverse flow doesnt contribute
-    !> In 1D flow could only be along the magnetic field and hence u = u_|| (to mag)
-
-    !refvA(ixO^S) = 0.5d0*((((B(ixO^S,1)/Bmag(ixO^S))*w(ixO^S,mom(1)))+vA1(ixO^S))*gradlnvA1(ixO^S)+&
-    !                      (((B(ixO^S,2)/Bmag(ixO^S))*w(ixO^S,mom(2)))+vA2(ixO^S))*gradlnvA2(ixO^S)+&
-    !                        (((B(ixO^S,3)/Bmag(ixO^S))*w(ixO^S,mom(3)))+vA3(ixO^S))*gradlnvA3(ixO^S))
-
-    !> Here reflection from one side is as important as the other like TODO for 1D loops
-    !do ix1=ixOmin1,ixOmax1
-    !  do ix2=ixOmin2,ixOmax2
-    !    do ix3=ixOmin3,ixOmax3 
-    !       w(ix1,ix2,ix3,wAminus_) = w(ix1,ix2,ix3,wAminus_) - qdt*(divv(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAminus_)/2.0d0 + wCT(ix1,ix2,ix3,wAminus_)*Gamma_minus(ix1,ix2,ix3) + refvA(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAminus_) - refvA(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAplus_))
-    !       w(ix1,ix2,ix3,wAplus_)  = w(ix1,ix2,ix3,wAplus_)  - qdt*(divv(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAplus_)/2.0d0  + wCT(ix1,ix2,ix3,wAplus_)*Gamma_plus(ix1,ix2,ix3)   - refvA(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAminus_) + refvA(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wAminus_))
-    !    end do
-    !  end do
-    !end do
-
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> MAX: Adding reflection for 2D Kink waves analogous to AWs but with kink speed
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> Currently not assuming affect of filling factor on the kink speed
-    !> vk = vA_external*sqrt(2/(zeta+1)) e.g., TVD+2025 rho_ gives averaged rho across inhomog so need to get back rho_e
-
-    !> MAX TODO: Check indexing ok since zeta only varies with height, shouldnt vary for vk2,3
-    vk1(ixImin1:ixImax1,ixImin2:ixImax2) = abs(B(ixImin1:ixImax1,&
-       ixImin2:ixImax2,1)/(dsqrt(w(ixImin1:ixImax1,ixImin2:ixImax2,&
-       rho_)*(1+ff*zeta(ixImin1:ixImax1,ixImin2:ixImax2)-ff)**(-&
-       1.d0))))*dsqrt(2/(zeta(ixImin1:ixImax1,ixImin2:ixImax2)+1))
-    vk2(ixImin1:ixImax1,ixImin2:ixImax2) = abs(B(ixImin1:ixImax1,&
-       ixImin2:ixImax2,2)/(dsqrt(w(ixImin1:ixImax1,ixImin2:ixImax2,&
-       rho_)*(1+ff*zeta(ixImin1:ixImax1,ixImin2:ixImax2)-ff)**(-&
-       1.d0))))*dsqrt(2/(zeta(ixImin1:ixImax1,ixImin2:ixImax2)+1))
-
-    lnvk1(ixImin1:ixImax1,ixImin2:ixImax2) = log(vk1(ixImin1:ixImax1,&
-       ixImin2:ixImax2))
-    lnvk2(ixImin1:ixImax1,ixImin2:ixImax2) = log(vk2(ixImin1:ixImax1,&
-       ixImin2:ixImax2))
-
-    !> UAWSoM Ref includes term: (\vec{vk} dot grad)lnvk = vkx d/dx ln(vk) + vky d/dy ln(vk) + vkz d/dz ln(vk) in cartesian. Gradient subroutine ensures coordinate independence 
-    call gradient(lnvk1,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-       ixOmax1,ixOmax2,1,gradlnvk1)
-    call gradient(lnvk2,ixImin1,ixImin2,ixImax1,ixImax2,ixOmin1,ixOmin2,&
-       ixOmax1,ixOmax2,2,gradlnvk2)
-
-    !> Reflection rate ((u+vk).dot.grad)log(vk) needs the flow along the field ie u_\parallel*b/\hat{b} component wise since transverse flow doesnt contribute
-    !> In 1D flow could only be along the magnetic field and hence u = u_|| (to mag)
-
-    refvk(ixOmin1:ixOmax1,ixOmin2:ixOmax2) = 0.5d0*dsqrt(((((B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,1)/Bmag(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2))*w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       mom(1)))+vk1(ixOmin1:ixOmax1,ixOmin2:ixOmax2))*gradlnvk1(&
-       ixOmin1:ixOmax1,ixOmin2:ixOmax2))**2.d0+((((B(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,2)/Bmag(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2))*w(ixOmin1:ixOmax1,ixOmin2:ixOmax2,&
-       mom(2)))+vk2(ixOmin1:ixOmax1,ixOmin2:ixOmax2))*gradlnvk2(&
-       ixOmin1:ixOmax1,ixOmin2:ixOmax2))**2.d0)*(1+tanh((x(ixOmin1:ixOmax1,&
-       ixOmin2:ixOmax2,2)-0.5d0)/0.1d0)) !*(1+tanh((x(ixOmin1:ixOmax1,ixOmin2:ixOmax2,2)-Ref_half_val)/width_ref)) !> Should be chosen to come on above TR
-
-    !> Filter to check NanNs
-    do ix1=ixOmin1,ixOmax1  
-      do ix2=ixOmin2,ixOmax2
-        if((ieee_is_nan(refvk(ix1,ix2))))then
-          refvk(ix1,ix2) = 0.d0
-          !write(*,*)"refvk = NaN at it = ", it
-          !write(*,*)"x =                 ", x(ix1,ix2,1)
-          !write(*,*)"x =                 ", x(ix1,ix2,2)
-        end if
-      end do
-    end do
-
-    !> Filter to check reflection for small values
-    do ix1=ixOmin1,ixOmax1  
-      do ix2=ixOmin2,ixOmax2
-        if (refvk(ix1,ix2) > 1.d5)then
-          !refvk(ix1,ix2)=0.d0
-          write(*,*)"refvk > 1d5 at it = ", it
-          write(*,*)"refvk =             ", refvk(ix1,ix2)
-          write(*,*)"vk1 =               ", vk1(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"vk2 =               ", vk2(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"lnvk1 =             ", lnvk1(ix1-1:ix1:1,ix2-1:ix2+1)
-          write(*,*)"lnvk2 =             ", lnvk2(ix1-1:ix1:1,ix2-1:ix2+1)
-          !write(*,*)"x =                 ", x(ix1,ix2,1)
-          !write(*,*)"x =                 ", x(ix1,ix2,2)
-        end if
-      end do
-    end do
-
-    do ix1=ixOmin1,ixOmax1
-      do ix2=ixOmin2,ixOmax2
-       w(ix1,ix2,wkminus_) = w(ix1,ix2,wkminus_) - qdt*(divv(ix1,ix2)*wCT(ix1,&
-          ix2,wkplus_)/2.d0  + wCT(ix1,ix2,wkplus_)**(3.d0/2.d0)/(wCT(ix1,ix2,&
-          rho_)*(1+ff*zeta(ix1,ix2)-ff)**(-1.d0))**0.5d0/Lperp(ix1,&
-          ix2)  + refvk(ix1,ix2)*wCT(ix1,ix2,wkminus_) - refvk(ix1,&
-          ix2)*wCT(ix1,ix2,wkplus_))
-       w(ix1,ix2,wkplus_)  = w(ix1,ix2,wkplus_)  - qdt*(divv(ix1,ix2)*wCT(ix1,&
-          ix2,wkminus_)/2.d0 + wCT(ix1,ix2,wkminus_)**(3.d0/2.d0)/(wCT(ix1,ix2,&
-          rho_)*(1+ff*zeta(ix1,ix2)-ff)**(-1.d0))**0.5d0/Lperp(ix1,&
-          ix2) - refvk(ix1,ix2)*wCT(ix1,ix2,wkminus_) + refvk(ix1,ix2)*wCT(ix1,&
-          ix2,wkminus_))
-      end do
-    end do
-
-    !w(ixO^S,wkplus_)  = w(ixO^S,wkplus_)  - qdt*(divv(ixO^S)*wCT(ixO^S,wkplus_)/2.d0  + wCT(ixO^S,wkplus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S) + refvk(ixO^S)*wCT(ixO^S,wkminus_) - refvk(ixO^S)*wCT(ixO^S,wkplus_))
-    !w(ixO^S,wkminus_) = w(ixO^S,wkminus_) - qdt*(divv(ixO^S)*wCT(ixO^S,wkminus_)/2.d0 + wCT(ixO^S,wkminus_)**(3.d0/2.d0)/(wCT(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))**0.5d0/Lperp(ixO^S) - refvk(ixO^S)*wCT(ixO^S,wkminus_) + refvk(ixO^S)*wCT(ixO^S,wkminus_))
-
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> MAX: Adding reflection for 3D Kink waves analogous to AWs but with kink speed
-    !>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-    !> Currently not assuming affect of filling factor on the kink speed
-    !> vk = vA_external*sqrt(2/(zeta+1)) e.g., TVD+2025 rho_ gives averaged rho across inhomog so need to get back rho_e
-
-    !> MAX TODO: Check indexing ok since zeta only varies with height, shouldnt vary for vk2,3
-    !vk1(ixO^S) = abs(B(ixO^S,1)/(dsqrt(w(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))))*dsqrt(2/(zeta(ixO^S)+1))
-    !vk2(ixO^S) = abs(B(ixO^S,2)/(dsqrt(w(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))))*dsqrt(2/(zeta(ixO^S)+1))
-    !vk3(ixO^S) = abs(B(ixO^S,3)/(dsqrt(w(ixO^S,rho_)*(1+ff*zeta(ixO^S)-ff)**(-1.d0))))*dsqrt(2/(zeta(ixO^S)+1))
-
-    !lnvk1(ixO^S) = log(vk1(ixO^S))
-    !lnvk2(ixO^S) = log(vk2(ixO^S))
-    !lnvk3(ixO^S) = log(vk3(ixO^S))
-
-    !> UAWSoM Ref includes term: (\vec{vk} dot grad)lnvk = vkx d/dx ln(vk) + vky d/dy ln(vk) + vkz d/dz ln(vk) in cartesian. Gradient subroutine ensures coordinate independence 
-    !call gradient(lnvk1,ixI^L,ixO^L,1,gradlnvk1)
-    !call gradient(lnvk2,ixI^L,ixO^L,2,gradlnvk2)
-    !call gradient(lnvk3,ixI^L,ixO^L,3,gradlnvk3)
-
-    !> Reflection rate ((u+vk).dot.grad)log(vk) needs the flow along the field ie u_\parallel*b/\hat{b} component wise since transverse flow doesnt contribute
-    !> In 1D flow could only be along the magnetic field and hence u = u_|| (to mag)
-
-    !refvk(ixO^S) = 0.5d0*((((B(ixO^S,1)/Bmag(ixO^S))*w(ixO^S,mom(1)))+vk1(ixO^S))*gradlnvk1(ixO^S)+&
-    !                      (((B(ixO^S,2)/Bmag(ixO^S))*w(ixO^S,mom(2)))+vk2(ixO^S))*gradlnvk2(ixO^S)+&
-    !                      (((B(ixO^S,3)/Bmag(ixO^S))*w(ixO^S,mom(3)))+vk3(ixO^S))*gradlnvk3(ixO^S))
-
-    !do ix1=ixOmin1,ixOmax1
-    !  do ix2=ixOmin2,ixOmax2
-    !    do ix3=ixOmin3,ixOmax3 
-    !       w(ix1,ix2,ix3,wkminus_) = w(ix1,ix2,ix3,wkminus_) - qdt*(divv(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkplus_)/2.d0  + wCT(ix1,ix2,ix3,wkplus_)**(3.d0/2.d0)/(wCT(ix1,ix2,ix3,rho_)*(1+ff*zeta(ix1,ix2,ix3)-ff)**(-1.d0))**0.5d0/Lperp(ix1,ix2,ix3)  + refvk(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkminus_) - refvk(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkplus_))
-    !       w(ix1,ix2,ix3,wkplus_)  = w(ix1,ix2,ix3,wkplus_)  - qdt*(divv(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkminus_)/2.d0 + wCT(ix1,ix2,ix3,wkminus_)**(3.d0/2.d0)/(wCT(ix1,ix2,ix3,rho_)*(1+ff*zeta(ix1,ix2,ix3)-ff)**(-1.d0))**0.5d0/Lperp(ix1,ix2,ix3) - refvk(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkminus_) + refvk(ix1,ix2,ix3)*wCT(ix1,ix2,ix3,wkminus_))
-    !    end do
-    !  end do
-    !end do
-
   end subroutine w_add_source
 
   !> Compute the Lorentz force (JxB)
@@ -5094,8 +4753,7 @@ contains
     
     zeta(ixImin1:ixImax1,ixImin2:ixImax2) = &
        (zeta0-1.d0)*exp(-(x(ixImin1:ixImax1,ixImin2:ixImax2,&
-       1)-xprobmin1)/5.d0)+1.d0 !> MAX: Open field MAX TODO: Should we have a better representation for this expansion with distance along a field line rather than just height? (for 2D+)
-    !zeta(ixI^S) = (zeta0-1.d0)*exp(-((xprobmax1-xprobmin1)/dpi * sin(dpi * (x(ixI^S,1)-xprobmin1)/(xprobmax1-xprobmin1)))/5.d0)+1.d0 !> MAX: 1D Loops
+       1)-xprobmin1)/5.d0)+1.d0 
   
   end subroutine get_zeta
 

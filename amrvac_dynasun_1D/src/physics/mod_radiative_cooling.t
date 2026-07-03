@@ -1316,7 +1316,7 @@ module mod_radiative_cooling
       double precision, intent(out) :: zeta(ixI^S)
       double precision :: zeta0
 
-      zeta0 = 5.0d0
+      zeta0 = 3.0d0
 
       zeta(ixI^S) = (zeta0-1.d0)*exp(-(x(ixI^S,1)-xprobmin1)/5.d0)+1.d0 
       

@@ -14,8 +14,8 @@ base_filename='data_test/frame_'
         convert_type='teclinempi'
         nwauxio=17
 /
-        restart_from_file='data_AW_only_test/frame_0031.dat'
-        snapshotnext=32
+        restart_from_file='data_test/frame_0010.dat'
+        snapshotnext=11
 
  /
  &savelist
@@ -28,7 +28,7 @@ base_filename='data_test/frame_'
  &stoplist
         !it_max = 5000
         dtmin=1.D-8
-        time_max=1.0d0
+        time_max=10.0d0
  /
  &methodlist
         time_stepper=  'fourstep'
@@ -50,7 +50,7 @@ base_filename='data_test/frame_'
         block_nx1=128
         domain_nx1=1024
         xprobmin1=1.d0
-        xprobmax1=1.2153d0 
+        xprobmax1=1.14d0 
         stretch_dim(1) = 'none'
         !qstretch_baselevel = 1.002
         !qstretch_baselevel = 1.0142

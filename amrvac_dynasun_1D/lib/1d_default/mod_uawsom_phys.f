@@ -210,7 +210,7 @@ module mod_uawsom_phys
   logical, public :: clean_initial_divb     = .false.
 
   !> Base density ratio, zeta0
-  double precision, public, protected :: zeta0=5.0d0 
+  double precision, public, protected :: zeta0=3.0d0 
   
   !> Filling factor constant
   double precision, public, protected :: ff=0.1d0 
