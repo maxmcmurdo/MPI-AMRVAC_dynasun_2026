@@ -1,6 +1,6 @@
 module mod_trac
   use mod_global_parameters
-  use mod_uawsom
+  use mod_whiski
   implicit none
   ! common
   integer :: numFL,numLP
@@ -45,7 +45,7 @@ contains
     numFL=1
     do j=1,ndim-1
       ! number of field lines, every 4 finest grid, every direction
-      finegrid=uawsom_trac_finegrid
+      finegrid=whiski_trac_finegrid
       numL(j)=floor((xprobmax(j)-xprobmin(j))/dL/finegrid)
       numFL=numFL*numL(j)
     end do
@@ -88,7 +88,7 @@ contains
     ^D&xprobmax(^D)=xprobmax^D\
     ^D&dxT^D=(xprobmax^D-xprobmin^D)/(domain_nx^D*refine_factor/block_nx^D)\
     ^D&dxT(ndim)=dxT^D\
-    finegrid=uawsom_trac_finegrid
+    finegrid=whiski_trac_finegrid
     {^IFONED
       dL=dxT1/finegrid
     }
@@ -513,7 +513,7 @@ contains
 !    double precision :: Tmax_grid
 !    double precision :: pth(ixI^S),Te(ixI^S)
 !
-!    call uawsom_get_pthermal(w,x,ixI^L,ixO^L,pth)
+!    call whiski_get_pthermal(w,x,ixI^L,ixO^L,pth)
 !    Te(ixO^S)=pth(ixO^S)/w(ixO^S,rho_)
 !    Tmax_grid=maxval(Te(ixO^S))
 !  end subroutine get_Tmax_grid  
@@ -585,7 +585,7 @@ contains
     do j=1,ngrid_trac
       igrid=trac_grid(j)
       
-      call uawsom_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixI^L,ixI^L,ps(igrid)%wextra(ixI^S,Tcoff_))
+      call whiski_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixI^L,ixI^L,ps(igrid)%wextra(ixI^S,Tcoff_))
       !TODO move  outside loop for optimziation? 
       if(has_equi_rho0) then
         ps(igrid)%wextra(ixI^S,Tcoff_)=ps(igrid)%wextra(ixI^S,Tcoff_)/&
@@ -618,9 +618,9 @@ contains
       ^D&dxb^D=rnode(rpdx^D_,igrid);
       ^D&xbmin^D=rnode(rpxmin^D_,igrid);
       ^D&xbmax^D=rnode(rpxmax^D_,igrid);
-      ^D&ixmin(^D)=floor((xbmin^D-xprobmin^D)/(uawsom_trac_finegrid*dL))+1;
-      ^D&ixmax(^D)=floor((xbmax^D-xprobmin^D)/(uawsom_trac_finegrid*dL));
-      ^D&numL(^D)=floor((xprobmax^D-xprobmin^D)/(uawsom_trac_finegrid*dL));
+      ^D&ixmin(^D)=floor((xbmin^D-xprobmin^D)/(whiski_trac_finegrid*dL))+1;
+      ^D&ixmax(^D)=floor((xbmax^D-xprobmin^D)/(whiski_trac_finegrid*dL));
+      ^D&numL(^D)=floor((xprobmax^D-xprobmin^D)/(whiski_trac_finegrid*dL));
       ixmin(^ND)=1
       ixmax(^ND)=1
       numL(^ND)=1

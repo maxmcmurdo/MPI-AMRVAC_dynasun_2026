@@ -66,10 +66,10 @@ module mod_variables
   !> Indices of the magnetic field components
   integer, allocatable, protected :: iw_mag(:)
 
-  !> Index of wplus. This is used when no AWs in the system and we revert back to an older version of mod_uawsom_phys.t
+  !> Index of wplus. This is used when no AWs in the system and we revert back to an older version of mod_whiski_phys.t
   integer :: iw_wplus = -1
 
-  !> Index of wminus. This is used when no AWs in the system and we revert back to an older version of mod_uawsom_phys.t
+  !> Index of wminus. This is used when no AWs in the system and we revert back to an older version of mod_whiski_phys.t
   integer :: iw_wminus = -1
 
   !> Index of wkplus
@@ -277,7 +277,7 @@ contains
     prim_wnames(nwflux) = 'paux'
   end function var_set_internal_energy
 
-  !> For the UAWSOM physics module, set W+ and W-
+  !> For the whiski physics module, set W+ and W-
 
   function var_set_wplus() result(iw)
     integer :: iw
@@ -303,7 +303,7 @@ contains
     cons_wnames(nwflux) = 'wminus'
   end function var_set_wminus
 
-  !> For the UAWSOM physics module, set WA+ and WA- for AWs and Wk+ and Wk- for the kink waves. With the AWs included need to differentiate between AWs and Kink waves
+  !> For the whiski physics module, set WA+ and WA- for AWs and Wk+ and Wk- for the kink waves. With the AWs included need to differentiate between AWs and Kink waves
   
   function var_set_wkplus() result(iw)
     integer :: iw
