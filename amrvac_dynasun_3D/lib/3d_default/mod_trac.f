@@ -1,6 +1,6 @@
 module mod_trac
   use mod_global_parameters
-  use mod_uawsom
+  use mod_whiski
   implicit none
   ! common
   integer :: numFL,numLP
@@ -49,7 +49,7 @@ contains
     numFL=1
     do j=1,ndim-1
       ! number of field lines, every 4 finest grid, every direction
-      finegrid=uawsom_trac_finegrid
+      finegrid=whiski_trac_finegrid
       numL(j)=floor((xprobmax(j)-xprobmin(j))/dL/finegrid)
       numFL=numFL*numL(j)
     end do
@@ -106,7 +106,7 @@ contains
     dxT(ndim)=dxT1
     dxT(ndim)=dxT2
     dxT(ndim)=dxT3
-    finegrid=uawsom_trac_finegrid
+    finegrid=whiski_trac_finegrid
     
     
       dL=min(dxT1,dxT2,dxT3)/finegrid
@@ -655,7 +655,7 @@ contains
 !    double precision :: Tmax_grid
 !    double precision :: pth(ixI^S),Te(ixI^S)
 !
-!    call uawsom_get_pthermal(w,x,ixI^L,ixO^L,pth)
+!    call whiski_get_pthermal(w,x,ixI^L,ixO^L,pth)
 !    Te(ixO^S)=pth(ixO^S)/w(ixO^S,rho_)
 !    Tmax_grid=maxval(Te(ixO^S))
 !  end subroutine get_Tmax_grid  
@@ -738,7 +738,7 @@ contains
     do j=1,ngrid_trac
       igrid=trac_grid(j)
       
-      call uawsom_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixImin1,ixImin2,ixImin3,&
+      call whiski_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixImin1,ixImin2,ixImin3,&
          ixImax1,ixImax2,ixImax3,ixImin1,ixImin2,ixImin3,ixImax1,ixImax2,&
          ixImax3,ps(igrid)%wextra(ixImin1:ixImax1,ixImin2:ixImax2,&
          ixImin3:ixImax3,Tcoff_))
@@ -786,15 +786,15 @@ contains
       xbmin3=rnode(rpxmin3_,igrid);
       xbmax1=rnode(rpxmax1_,igrid);xbmax2=rnode(rpxmax2_,igrid)
       xbmax3=rnode(rpxmax3_,igrid);
-      ixmin(1)=floor((xbmin1-xprobmin1)/(uawsom_trac_finegrid*dL))+1
-      ixmin(2)=floor((xbmin2-xprobmin2)/(uawsom_trac_finegrid*dL))+1
-      ixmin(3)=floor((xbmin3-xprobmin3)/(uawsom_trac_finegrid*dL))+1;
-      ixmax(1)=floor((xbmax1-xprobmin1)/(uawsom_trac_finegrid*dL))
-      ixmax(2)=floor((xbmax2-xprobmin2)/(uawsom_trac_finegrid*dL))
-      ixmax(3)=floor((xbmax3-xprobmin3)/(uawsom_trac_finegrid*dL));
-      numL(1)=floor((xprobmax1-xprobmin1)/(uawsom_trac_finegrid*dL))
-      numL(2)=floor((xprobmax2-xprobmin2)/(uawsom_trac_finegrid*dL))
-      numL(3)=floor((xprobmax3-xprobmin3)/(uawsom_trac_finegrid*dL));
+      ixmin(1)=floor((xbmin1-xprobmin1)/(whiski_trac_finegrid*dL))+1
+      ixmin(2)=floor((xbmin2-xprobmin2)/(whiski_trac_finegrid*dL))+1
+      ixmin(3)=floor((xbmin3-xprobmin3)/(whiski_trac_finegrid*dL))+1;
+      ixmax(1)=floor((xbmax1-xprobmin1)/(whiski_trac_finegrid*dL))
+      ixmax(2)=floor((xbmax2-xprobmin2)/(whiski_trac_finegrid*dL))
+      ixmax(3)=floor((xbmax3-xprobmin3)/(whiski_trac_finegrid*dL));
+      numL(1)=floor((xprobmax1-xprobmin1)/(whiski_trac_finegrid*dL))
+      numL(2)=floor((xprobmax2-xprobmin2)/(whiski_trac_finegrid*dL))
+      numL(3)=floor((xprobmax3-xprobmin3)/(whiski_trac_finegrid*dL));
       ixmin(3)=1
       ixmax(3)=1
       numL(3)=1

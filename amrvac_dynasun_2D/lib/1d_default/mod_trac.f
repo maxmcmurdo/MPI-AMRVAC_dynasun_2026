@@ -1,6 +1,6 @@
 module mod_trac
   use mod_global_parameters
-  use mod_uawsom
+  use mod_whiski
   implicit none
   ! common
   integer :: numFL,numLP
@@ -41,7 +41,7 @@ contains
     numFL=1
     do j=1,ndim-1
       ! number of field lines, every 4 finest grid, every direction
-      finegrid=uawsom_trac_finegrid
+      finegrid=whiski_trac_finegrid
       numL(j)=floor((xprobmax(j)-xprobmin(j))/dL/finegrid)
       numFL=numFL*numL(j)
     end do
@@ -81,7 +81,7 @@ contains
     xprobmax(1)=xprobmax1
     dxT1=(xprobmax1-xprobmin1)/(domain_nx1*refine_factor/block_nx1)
     dxT(ndim)=dxT1
-    finegrid=uawsom_trac_finegrid
+    finegrid=whiski_trac_finegrid
     
       dL=dxT1/finegrid
    
@@ -469,7 +469,7 @@ contains
 !    double precision :: Tmax_grid
 !    double precision :: pth(ixI^S),Te(ixI^S)
 !
-!    call uawsom_get_pthermal(w,x,ixI^L,ixO^L,pth)
+!    call whiski_get_pthermal(w,x,ixI^L,ixO^L,pth)
 !    Te(ixO^S)=pth(ixO^S)/w(ixO^S,rho_)
 !    Tmax_grid=maxval(Te(ixO^S))
 !  end subroutine get_Tmax_grid  
@@ -543,7 +543,7 @@ contains
     do j=1,ngrid_trac
       igrid=trac_grid(j)
       
-      call uawsom_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixImin1,ixImax1,ixImin1,&
+      call whiski_get_pthermal(ps(igrid)%w,ps(igrid)%x,ixImin1,ixImax1,ixImin1,&
          ixImax1,ps(igrid)%wextra(ixImin1:ixImax1,Tcoff_))
       !TODO move  outside loop for optimziation? 
       if(has_equi_rho0) then
@@ -581,9 +581,9 @@ contains
       dxb1=rnode(rpdx1_,igrid);
       xbmin1=rnode(rpxmin1_,igrid);
       xbmax1=rnode(rpxmax1_,igrid);
-      ixmin(1)=floor((xbmin1-xprobmin1)/(uawsom_trac_finegrid*dL))+1;
-      ixmax(1)=floor((xbmax1-xprobmin1)/(uawsom_trac_finegrid*dL));
-      numL(1)=floor((xprobmax1-xprobmin1)/(uawsom_trac_finegrid*dL));
+      ixmin(1)=floor((xbmin1-xprobmin1)/(whiski_trac_finegrid*dL))+1;
+      ixmax(1)=floor((xbmax1-xprobmin1)/(whiski_trac_finegrid*dL));
+      numL(1)=floor((xprobmax1-xprobmin1)/(whiski_trac_finegrid*dL));
       ixmin(1)=1
       ixmax(1)=1
       numL(1)=1
